@@ -9,8 +9,14 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// CORS: allow only the deployed frontend and local dev
+const allowedOrigins = [
+  process.env.FRONTEND_URL || 'https://feedbackhub-frontend.vercel.app',
+  'http://localhost:5173',
+];
+
 // Middleware
-app.use(cors());
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 // Reusable MongoDB connection (works for both local & Vercel serverless)
