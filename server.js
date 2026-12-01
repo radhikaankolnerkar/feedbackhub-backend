@@ -66,6 +66,7 @@ app.get('/', (req, res) => {
 
 // API Routes
 app.use('/api/feedback', feedbackRoutes);
+app.use('/feedback', feedbackRoutes);
 
 // 404 handler for unknown routes
 app.use((req, res) => {
